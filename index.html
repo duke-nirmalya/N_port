@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nirmalya | Personal Portfolio</title>
+
+    <style>
+
+        /* General styling */
+
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background-color: #f4f5f7;
+        color: #30343b;
+        line-height: 1.6;
+    }
+
+    /* Header */
+
+    header {
+        background-color: #24364b;
+        color: white;
+        padding: 35px 8%;
+        border-bottom: 5px solid #d4a373;
+    }
+
+    header h1 {
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+    }
+
+    header p {
+        color: #d8e0e9;
+        font-size: 16px;
+    }
+
+    /* Navigation Menu */
+
+     nav {
+        background-color: white;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid #d8dce2;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    nav ul {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        list-style: none;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+    }
+
+     nav a {
+        text-decoration: none;
+        color: #24364b;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 4px;
+        transition: 0.2s;
+    }
+
+     nav a:hover {
+        background-color: #24364b;
+        color: white;
+    }
+
+    /* Main Content */
+
+    main {
+        max-width: 1050px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    section {
+        background-color: white;
+        padding: 28px;
+        margin-bottom: 24px;
+        border: 1px solid #e0e3e8;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        scroll-margin-top: 80px;
+    }
+    
+     section h2 {
+        font-size: 25px;
+        color: #24364b;
+        font-weight: 600;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #d4a373;
+    }
+
+    /* About Me */
+
+     .about-container {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    #profile-photo {
+        width: 155px;
+        height: 155px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 4px solid #e4e8ed;
+    }
+
+    .about-text p {
+        margin-bottom: 7px;
+        font-size: 16px;
+        color: #444b55;
+    }
+
+    /* Skills */
+
+     .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        list-style: none;
+    }
+
+    .skills-list li {
+        background-color: #e9eef5;
+        color: #24364b;
+        padding: 8px 18px;
+        border: 1px solid #ccd6e2;
+        border-radius: 5px;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .skills-list li:hover {
+        background-color: #24364b;
+        color: white;
+    }
+    
+    /* Education Table */
+
+     .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 15px;
+    }
+
+    th {
+        background-color: #24364b;
+        color: white;
+        padding: 13px;
+        border: 1px solid #d5d9df;
+    }
+
+    td {
+        padding: 12px;
+        border: 1px solid #d5d9df;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #f1f4f8;
+    }
+
+    .merged-cell {
+        background-color: #e4e9ef;
+        text-align: center;
+        font-weight: 600;
+        color: #24364b;
+    }
+
+    /* Contact Form */
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #30343b;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+        width: 100%;
+        padding: 11px 12px;
+        background-color: #ffffff;
+        color: #30343b;
+        border: 1px solid #b9c1cb;
+        border-radius: 5px;
+        font-size: 15px;
+        font-family: inherit;
+    }
+
+     input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus {
+        outline: none;
+        border-color: #426b99;
+        box-shadow: 0 0 0 2px rgba(66,107,153,0.15);
+    }
+
+    .radio-group {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .radio-group label,
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: normal;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+        accent-color: #24364b;
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Validation Errors */
+
+    .error {
+        color: #c62828;
+        font-size: 13px;
+        display: block;
+        margin-top: 4px;
+    }
+
+    .invalid {
+        border: 1px solid #c62828 !important;
+    }
+
+    /* Submit Button */
+
+    button {
+        background-color: #24364b;
+        color: white;
+        padding: 11px 28px;
+        border: none;
+        border-radius: 5px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #385675;
+    }
+
+    /* Success Message */
+
+    #successMessage {
+        display: none;
+        background-color: #e6f4ea;
+        color: #246b37;
+        border: 1px solid #b7d9c0;
+        padding: 12px;
+        margin-top: 15px;
+        border-radius: 5px;
+    }
+
+    /* Footer */
+
+    footer {
+        background-color: #24364b;
+        color: #e0e5eb;
+        text-align: center;
+        padding: 18px;
+        font-size: 14px;
+        border-top: 3px solid #d4a373;
+    }
+
+    /* Mobile Responsive */
+
+     @media screen and (max-width: 600px) {
+
+        header {
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        nav ul {
+            gap: 4px;
+        }
+
+        nav a {
+            font-size: 13px;
+            padding: 6px 8px;
+        }
+
+        main {
+            padding: 0 12px;
+            margin: 15px auto;
+        }
+
+        section {
+            padding: 18px;
+        }
+
+        section h2 {
+            font-size: 21px;
+        }
+
+        .about-container {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+        }
+
+        #profile-photo {
+            width: 120px;
+            height: 120px;
+        }
+
+        th, td {
+            padding: 8px;
+            font-size: 13px;
+        }
+
+    }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+
+    <header>
+        <h1>Nirmalya Mukherjee</h1>
+        <p>Personal Portfolio | Web Developer</p>
+    </header>
+
+    <!-- ===== NAVIGATION MENU ===== -->
+
+    <nav>
+        <ul>
+            <li><a href="#about">About Me</a></li>
+
+            <li><a href="#skills">Skills</a></li>
+
+            <li><a href="#education">Education</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <!-- ===== ABOUT ME SECTION ===== -->
+
+        <section id="about">
+
+            <h2>About Me</h2>
+
+            <div class="about-container">
+
+                <img src="./asset/Anime Profile Picture.jpg"
+                     alt="Profile photo of Nirmalya"
+                     id="profile-photo">
+
+                <div class="about-text">
+
+                    <p>
+                        Hello! My name is Nirmalya Mukherjee.
+                    </p>
+
+                    <p>
+                        I am a student and an aspiring
+                        web developer.
+                    </p>
+
+                    <p>
+                        I enjoy creating modern, responsive
+                        and user-friendly websites.
+                    </p>
+
+                    <p>
+                        I have knowledge of HTML, CSS,
+                        JavaScript and GitHub.
+                    </p>
+
+                    <p>
+                        My goal is to become a skilled
+                        full-stack developer in the future.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===== SKILLS SECTION ===== -->
+
+        <section id="skills">
+
+            <h2>My Skills</h2>
+
+            <ul class="skills-list">
+
+                <li>HTML5</li>
+
+                <li>CSS3</li>
+
+                <li>JavaScript</li>
+
+                <li>Git</li>
+
+                <li>GitHub</li>
+
+                <li>Bootstrap</li>
+
+                <li>Python</li>
+
+                <li>SQL</li>
+
+            </ul>
+
+        </section>
+
+        <!-- ===== EDUCATION SECTION ===== -->
+
+        <section id="education">
+
+            <h2>Education</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Qualification</th>
+                            <th>Board / University</th>
+                            <th>Year</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Secondary</td>
+                            <td>WBBSE</td>
+                            <td>2019</td>
+                            <td>Completed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Higher Secondary</td>
+                            <td>WBCHSE</td>
+                            <td>2021</td>
+                            <td>Completed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Graduation</td>
+                            <td>Murshidabad University</td>
+                            <td>2026</td>
+                            <td>Completed</td>
+                        </tr>
+
+                        <!-- Merged Cell -->
+
+                        <tr>
+                            <td colspan="4"
+                                class="merged-cell">
+
+                                Academic Education Details
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+
+        <section id="contact">
+
+            <h2>Contact Me</h2>
+
+            <form id="contactForm" novalidate>
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Enter your full name">
+
+                    <span class="error"
+                          id="nameError"></span>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email">
+
+                    <span class="error"
+                          id="emailError"></span>
+
+                </div>
+
+                <!-- RADIO BUTTON -->
+
+                <div class="form-group">
+
+                    <label>
+                        Preferred Contact Method
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+
+                            <input type="radio"
+                                   name="contactMethod"
+                                   value="Email">
+
+                            Email
+
+                        </label>
+
+                        <label>
+
+                            <input type="radio"
+                                   name="contactMethod"
+                                   value="Phone">
+
+                            Phone
+
+                        </label>
+
+                    </div>
+
+                    <span class="error"
+                          id="radioError"></span>
+
+                </div>
+                
+                <!-- DROPDOWN -->
+
+                <div class="form-group">
+
+                    <label for="subject">
+                        Select Subject
+                    </label>
+
+                    <select id="subject">
+
+                        <option value="">
+                            Select Subject
+                        </option>
+
+                        <option value="Job">
+                            Job Opportunity
+                        </option>
+
+                        <option value="Project">
+                            Project
+                        </option>
+
+                        <option value="Collaboration">
+                            Collaboration
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                    <span class="error"
+                          id="subjectError"></span>
+
+                </div>
+
+                <!-- CHECKBOX -->
+
+                <div class="form-group">
+
+                    <label class="checkbox-label"
+                           for="agree">
+
+                        <input type="checkbox"
+                               id="agree">
+
+                        I agree to the terms and conditions.
+
+                    </label>
+
+                    <span class="error"
+                          id="checkboxError"></span>
+
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit">
+                    Submit
+                </button>
+
+                <!-- SUCCESS MESSAGE -->
+
+                <p id="successMessage">
+                    Thank you! Your form has been
+                    validated successfully.
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Nirmalya Mukherjee
+            | Personal Portfolio
+        </p>
+
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+
+    <script>
+
+        const form = document.getElementById("contactForm");
+
+        const nameInput = document.getElementById("name");
+
+        const emailInput = document.getElementById("email");
+
+        const subjectInput = document.getElementById("subject");
+
+        const checkbox = document.getElementById("agree");
+
+        const radios = document.querySelectorAll(
+            'input[name="contactMethod"]'
+        );
+
+        const successMessage =
+            document.getElementById("successMessage");
+
+
+        // ===== ERROR DISPLAY FUNCTION =====
+
+        function showError(input, errorId, message) {
+
+            document.getElementById(errorId).textContent =
+                message;
+
+            if (message !== "") {
+
+                input.classList.add("invalid");
+
+            } else {
+
+                input.classList.remove("invalid");
+
+            }
+
+        }
+
+
+        // ===== NAME VALIDATION =====
+
+        function validateName() {
+
+            let name = nameInput.value.trim();
+
+            if (name.length < 3) {
+
+                showError(
+                    nameInput,
+                    "nameError",
+                    "Please enter your full name."
+                );
+
+                return false;
+
+            } else {
+
+                showError(nameInput, "nameError", "");
+
+                return true;
+
+            }
+
+        }
+
+
+        // ===== EMAIL VALIDATION =====
+
+        function validateEmail() {
+
+            let email = emailInput.value.trim();
+
+            let pattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!pattern.test(email)) {
+
+                showError(
+                    emailInput,
+                    "emailError",
+                    "Please enter a valid email."
+                );
+
+                return false;
+
+            } else {
+
+                showError(emailInput, "emailError", "");
+
+                return true;
+
+            }
+
+        }
+
+
+        // ===== RADIO VALIDATION =====
+
+        function validateRadio() {
+
+            let selected = document.querySelector(
+                'input[name="contactMethod"]:checked'
+            );
+
+            let error =
+                document.getElementById("radioError");
+
+            if (!selected) {
+
+                error.textContent =
+                    "Please select one option.";
+
+                return false;
+
+            } else {
+
+                error.textContent = "";
+
+                return true;
+
+            }
+
+        }
+
+
+        // ===== DROPDOWN VALIDATION =====
+
+        function validateSubject() {
+
+            if (subjectInput.value === "") {
+
+                showError(
+                    subjectInput,
+                    "subjectError",
+                    "Please choose from the list."
+                );
+
+                return false;
+
+            } else {
+
+                showError(
+                    subjectInput,
+                    "subjectError",
+                    ""
+                );
+
+                return true;
+
+            }
+
+        }
+
+
+        // ===== CHECKBOX VALIDATION =====
+
+        function validateCheckbox() {
+
+            let error =
+                document.getElementById("checkboxError");
+
+            if (!checkbox.checked) {
+
+                error.textContent =
+                    "Please tick this box.";
+
+                return false;
+
+            } else {
+
+                error.textContent = "";
+
+                return true;
+
+            }
+
+        }
+
+
+        // ===== LIVE INLINE VALIDATION =====
+
+        nameInput.addEventListener("input", validateName);
+
+        emailInput.addEventListener("input", validateEmail);
+
+        subjectInput.addEventListener(
+            "change",
+            validateSubject
+        );
+
+        checkbox.addEventListener(
+            "change",
+            validateCheckbox
+        );
+
+        radios.forEach(function (radio) {
+
+            radio.addEventListener(
+                "change",
+                validateRadio
+            );
+
+        });
+
+
+        // ===== FORM SUBMISSION =====
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            successMessage.style.display = "none";
+
+            let validName = validateName();
+
+            let validEmail = validateEmail();
+
+            let validRadio = validateRadio();
+
+            let validSubject = validateSubject();
+
+            let validCheckbox = validateCheckbox();
+
+
+            if (
+                validName &&
+                validEmail &&
+                validRadio &&
+                validSubject &&
+                validCheckbox
+            ) {
+
+                successMessage.style.display = "block";
+
+                form.reset();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
